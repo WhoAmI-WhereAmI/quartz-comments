@@ -98,6 +98,12 @@
       "options": {}
     },
     "optionSchema": {
+      "optIn": {
+        "type": "boolean"
+      },
+      "property": {
+        "type": "string"
+      },
       "provider": {
         "type": "enum",
         "values": [
