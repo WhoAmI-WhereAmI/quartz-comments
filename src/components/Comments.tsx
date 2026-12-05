@@ -7,6 +7,13 @@ type RequiredOptsConstructor<Options> = (opts: Options) => QuartzComponent;
 
 export type CommentsOptions = {
   provider: "giscus";
+  /**
+   * Only pages whose frontmatter turns comments on (`comments: true`) get them. Default `false`:
+   * every page has comments unless its frontmatter says `comments: false`.
+   */
+  optIn?: boolean;
+  /** The property (frontmatter key) that turns a page's comments on or off. Default `"comments"`. */
+  property?: string;
   options: {
     repo: `${string}/${string}`;
     repoId: string;
@@ -20,7 +27,6 @@ export type CommentsOptions = {
     reactionsEnabled?: boolean;
     inputPosition?: "top" | "bottom";
     lang?: string;
-    optIn?: boolean;
   };
 };
 
@@ -30,8 +36,8 @@ function boolToStringBool(b: boolean): string {
 
 export default ((opts: CommentsOptions) => {
   const Comments: QuartzComponent = ({ displayClass, fileData, cfg }: QuartzComponentProps) => {
-    const commentsOverride = fileData.frontmatter?.comments;
-    const optIn = opts.options.optIn ?? false;
+    const commentsOverride = fileData.frontmatter?.[opts.property || "comments"];
+    const optIn = opts.optIn ?? false;
     const shouldRender = optIn
       ? commentsOverride === true || commentsOverride === "true"
       : commentsOverride !== false && commentsOverride !== "false";

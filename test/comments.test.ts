@@ -126,7 +126,7 @@ describe("Comments: optIn", () => {
   it("renders comments when optIn is false", () => {
     const opts: CommentsOptions = {
       ...baseOpts,
-      options: { ...baseOpts.options, optIn: false },
+      optIn: false,
     };
     const result = renderComments(opts, buildProps({ frontmatter: {} }));
     expect(getDivProps(result)).not.toBeNull();
@@ -135,7 +135,7 @@ describe("Comments: optIn", () => {
   it("suppresses comments when optIn is true and frontmatter.comments is undefined", () => {
     const opts: CommentsOptions = {
       ...baseOpts,
-      options: { ...baseOpts.options, optIn: true },
+      optIn: true,
     };
     const result = renderComments(opts, buildProps({ frontmatter: {} }));
     expect(isFragmentOrEmpty(result)).toBe(true);
@@ -144,7 +144,7 @@ describe("Comments: optIn", () => {
   it("suppresses comments when optIn is true and frontmatter.comments is false", () => {
     const opts: CommentsOptions = {
       ...baseOpts,
-      options: { ...baseOpts.options, optIn: true },
+      optIn: true,
     };
     const result = renderComments(opts, buildProps({ frontmatter: { comments: false } }));
     expect(isFragmentOrEmpty(result)).toBe(true);
@@ -153,7 +153,7 @@ describe("Comments: optIn", () => {
   it("suppresses comments when optIn is true and frontmatter.comments is the string 'false'", () => {
     const opts: CommentsOptions = {
       ...baseOpts,
-      options: { ...baseOpts.options, optIn: true },
+      optIn: true,
     };
     const result = renderComments(opts, buildProps({ frontmatter: { comments: "false" } }));
     expect(isFragmentOrEmpty(result)).toBe(true);
@@ -162,7 +162,7 @@ describe("Comments: optIn", () => {
   it("renders comments when optIn is true and frontmatter.comments is true", () => {
     const opts: CommentsOptions = {
       ...baseOpts,
-      options: { ...baseOpts.options, optIn: true },
+      optIn: true,
     };
     const result = renderComments(opts, buildProps({ frontmatter: { comments: true } }));
     expect(getDivProps(result)).not.toBeNull();
@@ -171,10 +171,29 @@ describe("Comments: optIn", () => {
   it("renders comments when optIn is true and frontmatter.comments is the string 'true'", () => {
     const opts: CommentsOptions = {
       ...baseOpts,
-      options: { ...baseOpts.options, optIn: true },
+      optIn: true,
     };
     const result = renderComments(opts, buildProps({ frontmatter: { comments: "true" } }));
     expect(getDivProps(result)).not.toBeNull();
+  });
+});
+
+describe("Comments: property", () => {
+  it("reads another frontmatter key", () => {
+    const opts: CommentsOptions = { ...baseOpts, optIn: true, property: "discuss" };
+    expect(
+      getDivProps(renderComments(opts, buildProps({ frontmatter: { discuss: true } }))),
+    ).not.toBeNull();
+    expect(
+      isFragmentOrEmpty(renderComments(opts, buildProps({ frontmatter: { comments: true } }))),
+    ).toBe(true);
+  });
+
+  it("hides comments with the other key set to false", () => {
+    const opts: CommentsOptions = { ...baseOpts, property: "discuss" };
+    expect(
+      isFragmentOrEmpty(renderComments(opts, buildProps({ frontmatter: { discuss: false } }))),
+    ).toBe(true);
   });
 });
 
