@@ -63,6 +63,7 @@ ExternalPlugin.Comments({
 | `options.reactionsEnabled` | `boolean`                                                                | `true`                              | Whether to enable reactions for the main post.            |
 | `options.inputPosition`    | `"top" \| "bottom"`                                                      | `"bottom"`                          | The position of the comment input box.                    |
 | `options.lang`             | `string`                                                                 | `"en"`                              | The language for Giscus.                                  |
+| `options.optIn`            | `boolean`                                                                | `false`                             | Only show comments on pages with `comments: true`.        |
 
 The default theme files (`light.css`, `dark.css`) ship with Quartz in `quartz/static/giscus/`, so the default `themeUrl` needs `baseUrl` to be your real domain. For a custom theme, put its `.css` file in `quartz/static/giscus/` and set `lightTheme` / `darkTheme`.
 
@@ -74,6 +75,17 @@ Set `comments: false` in a page's frontmatter to hide the comment section on tha
 ---
 title: Comments disabled here!
 comments: false
+---
+```
+
+### Enabling comments on selected pages only
+
+With `options.optIn: true`, pages have no comment section unless their frontmatter sets `comments: true`:
+
+```yaml
+---
+title: Comments enabled here!
+comments: true
 ---
 ```
 

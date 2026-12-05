@@ -154,6 +154,9 @@
           },
           "lang": {
             "type": "string"
+          },
+          "optIn": {
+            "type": "boolean"
           }
         }
       }

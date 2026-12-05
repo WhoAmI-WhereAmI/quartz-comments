@@ -115,7 +115,6 @@ describe("Comments: frontmatter.comments override", () => {
     const result = renderComments(baseOpts, buildProps({ frontmatter: { comments: null } }));
     expect(getDivProps(result)).not.toBeNull();
   });
-
 });
 
 describe("Comments: optIn", () => {
